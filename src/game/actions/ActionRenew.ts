@@ -1,3 +1,39 @@
+import { Game } from "../elements/Game";
+import { ActionType, BoardLocation } from "../elements/Utilities";
+
+import { Piece } from "../elements/Piece";
+import { Action } from "./Action";
+import { ActionError } from "../../ActionError";
+
+export class ActionRenew extends Action {
+    constructor(game: Game, start: BoardLocation, end: BoardLocation) {
+        super(game, ActionType.Renew, start, end);
+    }
+
+    performAction(): boolean {
+        if (!this.isValidAction()) {
+            throw new ActionError(this.game.getMessage(), this.getActionType());
+        }
+        const board = this.game.getGameBoard();
+        const startPiece: Piece | null = board
+            .getSquare(this.startLocation)
+            .getPiece();
+        const endPiece: Piece | null = board
+            .getSquare(this.endLocation)
+            .getPiece();
+
+        if (startPiece !== null && endPiece !== null) {
+            endPiece.getBackpack().setAllExpirations(false);
+            this.updatePieceAction(startPiece);
+            console.log(endPiece.speak());
+            this.game.changeTurn();
+            return true;
+        }
+
+        return false;
+    }
+}
+
 /*Problem 1
 
 ActionRenew represents an action the player can make where the start
@@ -46,5 +82,3 @@ import { Piece } from "../elements/Piece";
 import { Action } from "./Action";
 import { ActionError } from "../../ActionError";
 */
-
-

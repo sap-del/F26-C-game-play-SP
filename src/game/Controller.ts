@@ -1,3 +1,80 @@
+import { GameF26 } from "./elements/GameF26";
+import { Action } from "./actions/Action";
+import { ActionMove } from "./actions/ActionMove";
+import { ActionAttack } from "./actions/ActionAttack";
+import { ActionSpawn } from "./actions/ActionSpawn";
+import { ActionRecruit } from "./actions/ActionRecruit";
+import { BoardLocation } from "./elements/Utilities";
+import { ActionType } from "./elements/Utilities";
+import { ActionRenew } from "./actions/ActionRenew";
+import { ActionSwapBP } from "./actions/ActionSwapBP";
+
+export class Controller {
+    private game: GameF26;
+
+    constructor(
+        numRows: number,
+        numColumns: number,
+        teamAColor: string,
+        teamBColor: string,
+        maxAbilities: number,
+    ) {
+        this.game = new GameF26(
+            numRows,
+            numColumns,
+            teamAColor,
+            teamBColor,
+            maxAbilities,
+        );
+    }
+
+    getGame(): GameF26 {
+        return this.game;
+    }
+
+    getTurn(): string {
+        return `It is ${this.game.getCurrentTeam().getTeamColor()} team's turn.`;
+    }
+
+    carryOutAction(
+        actionType: ActionType,
+        start: BoardLocation,
+        end: BoardLocation,
+    ): boolean {
+        let action: Action;
+
+        try {
+            switch (actionType) {
+                case ActionType.Move:
+                    action = new ActionMove(this.game, start, end);
+                    break;
+                case ActionType.Attack:
+                    action = new ActionAttack(this.game, start, end);
+                    break;
+                case ActionType.Spawn:
+                    action = new ActionSpawn(this.game, start, end);
+                    break;
+                case ActionType.Recruit:
+                    action = new ActionRecruit(this.game, start, end);
+                    break;
+                case ActionType.SwapBP:
+                    action = new ActionSwapBP(this.game, start, end);
+                    break;
+                case ActionType.Renew:
+                    action = new ActionRenew(this.game, start, end);
+                    break;
+                default:
+                    return false;
+            }
+            action.performAction();
+            return true;
+        } catch (error) {
+            console.error(error);
+            return false;
+        }
+    }
+}
+
 /*Problem 8:  This class will be graded manually by the TAs
 
 This class is the main driver of the game. It will interact with

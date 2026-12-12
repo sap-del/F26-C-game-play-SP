@@ -1,3 +1,36 @@
+import { Game } from "../elements/Game";
+import { ActionType, BoardLocation } from "../elements/Utilities";
+
+import { ActionError } from "../../ActionError";
+import { Action } from "./Action";
+
+export class ActionRecruit extends Action {
+    constructor(game: Game, start: BoardLocation, end: BoardLocation) {
+        super(game, ActionType.Recruit, start, end);
+    }
+
+    performAction(): boolean {
+        if (!this.isValidAction()) {
+            throw new ActionError(this.game.getMessage(), this.getActionType());
+        }
+
+        const board = this.game.getGameBoard();
+        const startPiece = board.getSquare(this.startLocation).getPiece();
+        const endPiece = board.getSquare(this.endLocation).getPiece();
+
+        if (startPiece === null || endPiece === null) {
+            return false;
+        }
+
+        this.game.getOpponentTeam().removePieceFromTeam(endPiece);
+        this.game.getCurrentTeam().addPieceToTeam(endPiece);
+        console.log(endPiece.speak());
+        this.updatePieceAction(startPiece);
+        this.game.changeTurn();
+        return true;
+    }
+}
+
 /* Problem 4
 
 ActionRecruit represents an action the player can make where the start

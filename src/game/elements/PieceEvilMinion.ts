@@ -1,3 +1,63 @@
+import { Backpack } from "./Backpack";
+import { PieceMinion } from "./PieceMinion";
+import { ActionType } from "./Utilities";
+import { Ability } from "./Ability";
+import { Piece } from "./Piece";
+
+export class PieceEvilMinion extends PieceMinion {
+    private army: Piece[];
+
+    constructor(
+        symbol: string,
+        teamColor: string,
+        original: boolean = true,
+        backpack: Backpack = new Backpack(),
+        army: Piece[] = [],
+    ) {
+        super(symbol, teamColor, original, backpack);
+        this.getPermanentAbilities().push(new Ability(ActionType.Attack, true));
+        this.army = army;
+        for (const piece of this.army) {
+            piece.setSoldier(true);
+        }
+        for (let i = 0; i < 3; i++) {
+            this.increaseNumRecruits();
+        }
+        this.updateSpawn();
+    }
+
+    getArmy(): Piece[] {
+        return this.army;
+    }
+
+    addToArmy(piece: Piece): void {
+        piece.setSoldier(true);
+        this.army.push(piece);
+    }
+
+    speak(): string {
+        return "Grrr!";
+    }
+
+    findSoldier(piece: Piece): number {
+        return this.army.indexOf(piece);
+    }
+    findSoldierIndex(piece: Piece): number {
+        return this.army.findIndex((soldier) => soldier === piece);
+    }
+
+    removeFromArmy(piece: Piece | null): void {
+        if (piece === null) {
+            return;
+        }
+        const index = this.findSoldier(piece);
+        if (index !== -1) {
+            this.army.splice(index, 1);
+            piece.setSoldier(false);
+        }
+    }
+}
+
 /* Problem  5, 6 and 7
 
 We are going to add a PieceEvilMinion that will represent
@@ -93,7 +153,6 @@ For now Evil Minions will recruit, and be recruited and attacked like other Piec
 
 Test your PieceEvilMinion with PieceEvilMinion.test.ts
 */
-
 
 /*import { Backpack } from "./Backpack";
 import { PieceMinion } from "./PieceMinion";
