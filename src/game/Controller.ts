@@ -10,6 +10,7 @@ import { ActionRenew } from "./actions/ActionRenew";
 import { ActionSwapBP } from "./actions/ActionSwapBP";
 import { ActionTransform } from "./actions/ActionTransform";
 import { ActionShield } from "./actions/ActionShield";
+import { GameHiddenTransformerHunt } from "./elements/GameHiddenTransformerHunt";
 
 export class Controller {
     private game: GameF26;
@@ -21,7 +22,7 @@ export class Controller {
         teamBColor: string,
         maxAbilities: number,
     ) {
-        this.game = new GameF26(
+        this.game = new GameHiddenTransformerHunt(
             numRows,
             numColumns,
             teamAColor,

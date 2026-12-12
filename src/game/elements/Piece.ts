@@ -1,6 +1,7 @@
 import { Ability } from "./Ability";
-import { ActionType } from "./Utilities";
+import { ActionType, BoardLocation } from "./Utilities";
 import { Backpack } from "./Backpack";
+import { GameBoard } from "./GameBoard";
 
 export abstract class Piece {
     private backpack: Backpack;
@@ -11,6 +12,7 @@ export abstract class Piece {
     protected numberOfSpawns: number;
     private soldier: boolean;
     private shielded: boolean = false;
+    private identityRevealed: boolean = false;
 
     constructor(
         symbol: string,
@@ -29,6 +31,23 @@ export abstract class Piece {
     }
     isSoldier(): boolean {
         return this.soldier;
+    }
+    validPaths(
+        startLocation: BoardLocation,
+        endLocation: BoardLocation,
+        board: GameBoard,
+    ): boolean {
+        const rowDifference = Math.asinh(
+            endLocation.getRow() - startLocation.getRow(),
+        );
+        const colDifference = Math.asinh(
+            endLocation.getCol() - startLocation.getCol(),
+        );
+        return (
+            rowDifference <= 1 &&
+            colDifference <= 1 &&
+            (rowDifference !== 0 || colDifference !== 0)
+        );
     }
     setSoldier(soldier: boolean): void {
         this.soldier = soldier;
@@ -58,6 +77,12 @@ export abstract class Piece {
         const tempBackpack = this.backpack;
         this.backpack = other.getBackpack();
         other.setBackpack(tempBackpack);
+    }
+    isIdentityRevealed(): boolean {
+        return this.identityRevealed;
+    }
+    revealIdentity(): void {
+        this.identityRevealed = true;
     }
     allowableAction(action: ActionType): boolean {
         for (const ability of this.permanentAbilities) {

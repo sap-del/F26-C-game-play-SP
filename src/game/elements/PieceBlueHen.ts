@@ -1,7 +1,8 @@
 import { Piece } from "./Piece";
 import { Ability } from "./Ability";
-import { ActionType } from "./Utilities";
+import { ActionType, BoardLocation } from "./Utilities";
 import { Backpack } from "./Backpack";
+import { GameBoard } from "./GameBoard";
 
 export class PieceBlueHen extends Piece {
     private numberOfFlies: number = 0;
@@ -62,5 +63,30 @@ export class PieceBlueHen extends Piece {
     }
     speak(): string {
         return "Go UD!";
+    }
+    validPaths(
+        startLocation: BoardLocation,
+        endLocation: BoardLocation,
+        board: GameBoard,
+    ): boolean {
+        const rowDifference = endLocation.getRow() - startLocation.getRow();
+        const colDifference = endLocation.getCol() - startLocation.getCol();
+        const rowDistance = Math.abs(rowDifference);
+        const colDistance = Math.abs(colDifference);
+        if (Math.max(rowDifference, colDifference) !== 2) {
+            return false;
+        }
+        if (
+            rowDistance !== 0 &&
+            colDistance !== 0 &&
+            rowDistance !== colDistance
+        ) {
+            return false;
+        }
+        const rowStep = Math.sign(rowDifference);
+        const colSstep = Math.sign(colDifference);
+        const middleRow = startLocation.getRow() + rowStep;
+        const middleCol = startLocation.getCol() + colSstep;
+        return board.getAllSquares()[middleRow][middleCol].isEmpty();
     }
 }

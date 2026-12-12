@@ -25,10 +25,27 @@ export class BoardSquare {
         this.piece = null;
         return removedPiece;
     }
+    shouldRemovePieceOnLanding(): boolean {
+        return false;
+    }
     toString(): string {
         if (this.piece === null) {
             return "-------";
         }
+        return "-" + this.piece.toString() + "-";
+    }
+    toStringForTeam(viewingTeamColor: string): string {
+        if (this.piece === null) {
+            return "-------";
+        }
+
+        if (
+            this.piece.getTeamColor() !== viewingTeamColor &&
+            !this.piece.isIdentityRevealed()
+        ) {
+            return "-" + this.piece.getTeamColor() + " ?-";
+        }
+
         return "-" + this.piece.toString() + "-";
     }
 }

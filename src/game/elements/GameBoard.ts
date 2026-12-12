@@ -1,5 +1,6 @@
 import { BoardSquare } from "./BoardSquare";
 import { BoardLocation } from "./Utilities";
+import { TrapSquare } from "./TrapSquare";
 
 function getRandomInt(min: number, max: number): number {
     return Math.floor(Math.random() * (max - min + 1) + min);
@@ -73,7 +74,27 @@ export class GameBoard {
         } while (!this.allSquares[row][col].isEmpty());
         return this.allSquares[row][col];
     }
-    toString(): string {
+    addTrapSquare(): void {
+        if (this.isBoardFull()) {
+            throw new Error("Cannot place a trap on a full board.");
+        }
+
+        let row: number;
+        let col: number;
+
+        // Keep searching until an empty square is found.
+        do {
+            row = getRandomInt(0, this.numRows - 1);
+            col = getRandomInt(0, this.numColumns - 1);
+        } while (!this.allSquares[row][col].isEmpty());
+
+        const color = this.allSquares[row][col].getSquareColor();
+
+        // Replace the ordinary square with a hidden trap.
+        this.allSquares[row][col] = new TrapSquare(color);
+    }
+
+    toString(viewingTeamColor?: string): string {
         let boardString: string = "";
         boardString = boardString.concat("Col :" + "       ");
         for (let col = 0; col < this.getNumColumns(); col++) {
@@ -83,9 +104,14 @@ export class GameBoard {
         for (let row = 0; row < this.getNumRows(); row++) {
             boardString = boardString.concat("Row : " + row + "   ");
             for (let col = 0; col < this.getNumColumns(); col++) {
-                boardString = boardString.concat(
-                    this.getAllSquares()[row][col].toString() + "  ",
-                );
+                boardString =
+                    boardString.concat(
+                        viewingTeamColor === undefined ?
+                            this.getAllSquares()[row][col].toString()
+                        :   this.getAllSquares()[row][col].toStringForTeam(
+                                viewingTeamColor,
+                            ),
+                    ) + "  ";
             }
             boardString = boardString.concat("\n");
         }

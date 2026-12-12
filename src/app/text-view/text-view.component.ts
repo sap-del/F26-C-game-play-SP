@@ -162,10 +162,17 @@ export class TextViewComponent extends WebzComponent {
 
     displayGame(): void {
         //this.gameString = this.controller.getGame().toString();
-        this.gameString = this.controller.getGame().getGameBoard().toString();
+        this.gameString = this.controller
+            .getGame()
+            .getGameBoard()
+            .toString(
+                this.controller.getGame().getCurrentTeam().getTeamColor(),
+            );
         this.teamsString =
             this.controller.getGame().getCurrentTeam().toString() +
-            "\n" +
-            this.controller.getGame().getOpponentTeam().toString();
+            "\nTeam: " +
+            this.controller.getGame().getOpponentTeam().getTeamColor() +
+            "\nEnemy pieces remaining: " +
+            this.controller.getGame().getOpponentTeam().getPieces().length;
     }
 }

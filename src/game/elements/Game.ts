@@ -32,6 +32,7 @@ export abstract class Game {
         this.teamA = this.createTeam(teamAColor, maxAbilities);
         this.teamB = this.createTeam(teamBColor, maxAbilities);
         this.initializeGameBoard();
+        this.gameBoard.addTrapSquare();
         this.turn = this.teamA;
         this.message = "Ready";
     }

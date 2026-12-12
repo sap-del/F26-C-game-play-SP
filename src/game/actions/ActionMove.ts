@@ -3,9 +3,12 @@ import { Game } from "../elements/Game";
 import { ActionType, BoardLocation } from "../elements/Utilities";
 import { ActionError } from "../../ActionError";
 
-
 export class ActionMove extends Action {
-    constructor(game: Game, startLocation: BoardLocation, endLocation: BoardLocation) {
+    constructor(
+        game: Game,
+        startLocation: BoardLocation,
+        endLocation: BoardLocation,
+    ) {
         super(game, ActionType.Move, startLocation, endLocation);
     }
 
@@ -21,12 +24,29 @@ export class ActionMove extends Action {
         if (piece === null) {
             return false;
         }
+        if (!piece.validPaths(this.startLocation, this.endLocation, board)) {
+            throw new ActionError(
+                "The piece cannot move along that path.",
+                this.actionType,
+            );
+        }
         startSquare.setPiece(null);
         endSquare.setPiece(piece);
+        if (endSquare.shouldRemovePieceOnLanding()) {
+            endSquare.removePiece();
+
+            // Remove the eliminated piece from its team's collection.
+            this.game.getCurrentTeam().removePieceFromTeam(piece);
+
+            console.log("Oh no! The piece landed on a hidden trap!");
+
+            this.game.changeTurn();
+            return true;
+        }
+
         this.updatePieceAction(piece);
         console.log(piece.speak());
         this.game.changeTurn();
         return true;
     }
-
 }

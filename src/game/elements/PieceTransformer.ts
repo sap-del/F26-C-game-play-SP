@@ -1,7 +1,8 @@
 import { Piece } from "./Piece";
 import { Ability } from "./Ability";
-import { ActionType } from "./Utilities";
+import { ActionType, BoardLocation } from "./Utilities";
 import { Backpack } from "./Backpack";
+import type { GameBoard } from "./GameBoard";
 
 export class PieceTransformer extends Piece {
     private transformationCount: number = 0;
@@ -43,6 +44,21 @@ export class PieceTransformer extends Piece {
             this.getTeamColor(),
             false,
             this.getBackpack().clone(),
+        );
+    }
+    validPaths(
+        startLocation: BoardLocation,
+        endLocation: BoardLocation,
+        board: GameBoard,
+    ): boolean {
+        const rowDifference = endLocation.getRow() - startLocation.getRow();
+
+        const colDifference = endLocation.getCol() - startLocation.getCol();
+
+        return (
+            rowDifference <= 1 &&
+            colDifference <= 1 &&
+            (rowDifference !== 0 || colDifference !== 0)
         );
     }
 }
