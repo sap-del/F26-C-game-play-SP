@@ -8,6 +8,8 @@ export const enum ActionType {
     SwapBP = "SwapBP",
     "Swap" = "Swap",
     Cancel = "Cancel",
+    Transform = "Transform",
+    Shield = "Shield",
 }
 
 /**

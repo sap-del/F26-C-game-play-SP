@@ -7,6 +7,7 @@ import { PieceMinion } from "./PieceMinion";
 import { Piece } from "./Piece";
 import { Ability } from "./Ability";
 import { PieceEvilMinion } from "./PieceEvilMinion";
+import { PieceTransformer } from "./PieceTransformer";
 
 function getRandomInt(min: number, max: number): number {
     min = Math.ceil(min);
@@ -43,6 +44,7 @@ export abstract class Game {
             ActionType.Renew,
             ActionType.SwapBP,
             ActionType.Convert,
+            ActionType.Shield,
         ];
 
         for (let i = 0; i < numAbilities; i++) {
@@ -55,15 +57,26 @@ export abstract class Game {
     }
     private createTeam(teamColor: string, maxAbilities: number): Team {
         const pieces: Piece[] = [];
-        const bluehen = new PieceBlueHen(this.createBackpack(maxAbilities));
+        const bluehen = new PieceBlueHen(
+            "H",
+            teamColor,
+            false,
+            this.createBackpack(maxAbilities),
+        );
         const minion = new PieceMinion(
             "M",
             teamColor,
             false,
             this.createBackpack(maxAbilities),
         );
-        const evilMinion = new PieceEvilMinion(teamColor, "E", false);
-        pieces.push(bluehen, minion, evilMinion);
+        const evilMinion = new PieceEvilMinion("E", teamColor, false);
+        const transformer = new PieceTransformer(
+            "T",
+            teamColor,
+            false,
+            this.createBackpack(maxAbilities),
+        );
+        pieces.push(bluehen, minion, evilMinion, transformer);
         return new Team(teamColor, pieces);
     }
 

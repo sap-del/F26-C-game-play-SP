@@ -8,6 +8,8 @@ import { BoardLocation } from "./elements/Utilities";
 import { ActionType } from "./elements/Utilities";
 import { ActionRenew } from "./actions/ActionRenew";
 import { ActionSwapBP } from "./actions/ActionSwapBP";
+import { ActionTransform } from "./actions/ActionTransform";
+import { ActionShield } from "./actions/ActionShield";
 
 export class Controller {
     private game: GameF26;
@@ -56,6 +58,13 @@ export class Controller {
                     break;
                 case ActionType.Recruit:
                     action = new ActionRecruit(this.game, start, end);
+                    break;
+                case ActionType.Transform:
+                    action = new ActionTransform(this.game, start, end);
+                    break;
+
+                case ActionType.Shield:
+                    action = new ActionShield(this.game, start);
                     break;
                 case ActionType.SwapBP:
                     action = new ActionSwapBP(this.game, start, end);

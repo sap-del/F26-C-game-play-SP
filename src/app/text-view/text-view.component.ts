@@ -116,6 +116,14 @@ export class TextViewComponent extends WebzComponent {
                 selection = ActionType.Swap;
                 break;
             }
+            case "transform": {
+                selection = ActionType.Transform;
+                break;
+            }
+            case "shield": {
+                selection = ActionType.Shield;
+                break;
+            }
             default:
                 selection = ActionType.Cancel;
                 break;

@@ -58,6 +58,16 @@ export class Requirements {
                 this.emptyEndRequired = false;
                 this.opponentTeamRequired = false;
                 break;
+            case ActionType.Transform:
+                this.endLocationRequired = true;
+                this.emptyEndRequired = false;
+                this.opponentTeamRequired = false;
+                break;
+            case ActionType.Shield:
+                this.endLocationRequired = false;
+                this.emptyEndRequired = false;
+                this.opponentTeamRequired = false;
+                break;
             default:
                 throw new Error(`Invalid action type: ${actionType}`);
         }

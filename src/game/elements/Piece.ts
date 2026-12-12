@@ -10,6 +10,7 @@ export abstract class Piece {
     protected original: boolean;
     protected numberOfSpawns: number;
     private soldier: boolean;
+    private shielded: boolean = false;
 
     constructor(
         symbol: string,
@@ -69,6 +70,12 @@ export abstract class Piece {
     }
     isOriginal(): boolean {
         return this.original;
+    }
+    isShielded(): boolean {
+        return this.shielded;
+    }
+    setShielded(shielded: boolean): void {
+        this.shielded = shielded;
     }
 
     updateAction(action: ActionType): void {
